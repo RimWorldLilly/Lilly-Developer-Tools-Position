@@ -6,12 +6,14 @@ RimWorld 1.7 mod that moves the vanilla developer toolbar shown at the top of th
 
 Open **Options → Mod Settings → Developer Tools Position**.
 
-- **X axis:** `-50%` to `+50%` of the current UI screen width. Negative values move left; positive values move right.
+- **X axis:** `-50%` to `+50%` of the current UI screen width. Negative values move left; positive values move right. The maximum movement in either direction is half the screen width.
 - **Y axis:** `0%` to `+100%` of the current UI screen height. `0%` is the vanilla top position; positive values move down.
 - Both values default to `0%`.
 - Use **Reset to default position** to restore the vanilla location.
 
-The offsets are calculated from the current UI dimensions, so the movement distance scales with the current resolution and UI scale.
+The offset is applied to the developer toolbar's own `WindowStack.ImmediateWindow()` rectangle. This moves its rendered window and hit-test/input area together. Changes are picked up on the next GUI repaint; no game restart or separate apply button is required.
+
+The offsets are calculated from the current `UI.screenWidth` and `UI.screenHeight`, so movement scales with the current resolution and UI dimensions.
 
 ## Installation
 

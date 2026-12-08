@@ -18,5 +18,5 @@
     <li>brrainz.harmony</li>
   </loadAfter>
   <description>개발자 모드 상단 도구 모음의 가로 및 세로 위치를 조정합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.1</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.2</modVersion>
 </ModMetaData>

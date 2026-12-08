@@ -1,4 +1,3 @@
-using System;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -6,44 +5,36 @@ using Verse;
 namespace Lilly.DeveloperToolsPosition;
 
 /// <summary>
-/// Applies a temporary GUI-space translation only while the vanilla developer
-/// toolbar is drawn. The original GUI matrix is restored even if the target
-/// method throws an exception.
+/// Moves only the vanilla developer toolbar's immediate window.
+/// Patching ImmediateWindow's Rect moves both its rendering position and
+/// the WindowStack hit-test/input area together.
 /// </summary>
-[HarmonyPatch(typeof(DebugWindowsOpener), nameof(DebugWindowsOpener.DevToolStarterOnGUI))]
+[HarmonyPatch(typeof(WindowStack), nameof(WindowStack.ImmediateWindow))]
 internal static class DebugWindowsOpenerPositionPatch
 {
+    // This is the ID passed by Verse.DebugWindowsOpener.DevToolStarterOnGUI().
+    private const int DeveloperToolbarWindowId = 1593759361;
+
     [HarmonyPrefix]
-    private static void Prefix(out Matrix4x4 __state)
+    private static void Prefix(int ID, ref Rect rect)
     {
-        __state = GUI.matrix;
+        if (ID != DeveloperToolbarWindowId)
+        {
+            return;
+        }
 
         DeveloperToolsPositionSettings settings = DeveloperToolsPositionMod.CurrentSettings;
-        if (!Prefs.DevMode || settings == null)
+        if (settings == null)
         {
             return;
         }
 
         settings.ClampValues();
 
-        if (Mathf.Approximately(settings.HorizontalOffsetPercent, 0f)
-            && Mathf.Approximately(settings.VerticalOffsetPercent, 0f))
-        {
-            return;
-        }
+        // X=-50..+50 means up to half of the screen width in either direction.
+        rect.x += UI.screenWidth * settings.HorizontalOffsetPercent / 100f;
 
-        float offsetX = UI.screenWidth * 0.5f * settings.HorizontalOffsetPercent / 100f;
-        float offsetY = UI.screenHeight * settings.VerticalOffsetPercent / 100f;
-
-        // Apply the offset in the existing GUI coordinate space so UI scaling
-        // remains consistent with UI.screenWidth and UI.screenHeight.
-        GUI.matrix = __state * Matrix4x4.Translate(new Vector3(offsetX, offsetY, 0f));
-    }
-
-    [HarmonyFinalizer]
-    private static Exception Finalizer(Exception __exception, Matrix4x4 __state)
-    {
-        GUI.matrix = __state;
-        return __exception;
+        // Y=0..+100 means from the vanilla top position down by one screen height.
+        rect.y += UI.screenHeight * settings.VerticalOffsetPercent / 100f;
     }
 }
