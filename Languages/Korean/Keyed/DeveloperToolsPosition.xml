@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyDevToolsPosition_SettingsCategory>개발자 도구 위치 조정</LillyDevToolsPosition_SettingsCategory>
+  <LillyDevToolsPosition_HorizontalLabel>가로 위치 (X축): {0}%</LillyDevToolsPosition_HorizontalLabel>
+  <LillyDevToolsPosition_VerticalLabel>세로 위치 (Y축): {0}%</LillyDevToolsPosition_VerticalLabel>
+  <LillyDevToolsPosition_Explanation>기본 위치에서 화면 너비의 -50%~+50%, 화면 높이의 0%~100% 범위로 이동합니다.</LillyDevToolsPosition_Explanation>
+  <LillyDevToolsPosition_ResetButton>기본 위치로 초기화</LillyDevToolsPosition_ResetButton>
+</LanguageData>

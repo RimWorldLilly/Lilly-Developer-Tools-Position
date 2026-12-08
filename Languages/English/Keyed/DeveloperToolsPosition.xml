@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyDevToolsPosition_SettingsCategory>Developer Tools Position</LillyDevToolsPosition_SettingsCategory>
+  <LillyDevToolsPosition_HorizontalLabel>Horizontal position (X): {0}%</LillyDevToolsPosition_HorizontalLabel>
+  <LillyDevToolsPosition_VerticalLabel>Vertical position (Y): {0}%</LillyDevToolsPosition_VerticalLabel>
+  <LillyDevToolsPosition_Explanation>Move from the default position by -50% to +50% of screen width and 0% to 100% of screen height.</LillyDevToolsPosition_Explanation>
+  <LillyDevToolsPosition_ResetButton>Reset to default position</LillyDevToolsPosition_ResetButton>
+</LanguageData>
