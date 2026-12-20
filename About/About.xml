@@ -17,6 +17,8 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>개발자 모드 상단 도구 모음의 가로 및 세로 위치를 조정합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.2</modVersion>
+  <description>개발자 모드 상단 도구 모음의 가로 및 세로 위치를 모드 설정에서 조정합니다.
+
+가로는 화면 너비의 -50%에서 +50%, 세로는 화면 높이의 0%에서 +100%까지 이동할 수 있으며, 기본 위치로 초기화하는 버튼도 있습니다. 변경 사항은 재시작 없이 다음 화면 갱신 때 반영됩니다.</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.4</modVersion>
 </ModMetaData>
