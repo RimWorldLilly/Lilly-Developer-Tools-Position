@@ -1,9 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Developer Tools Position</name>
   <packageId>Lilly.DeveloperToolsPosition</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Lilly-Developer-Tools-Position</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
@@ -39,5 +40,5 @@ Open Options > Mod Settings > Developer Tools Position.
 The Harmony patch modifies only the Rect passed to the vanilla developer toolbar's WindowStack.ImmediateWindow. The rendered window and its hit-test/input area move together. Changes take effect on the next GUI repaint; no restart or apply button is required. Other windows and debug dialogs are not moved. Harmony is required.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Lilly-Developer-Tools-Position#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.5</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.6</modVersion>
 </ModMetaData>
